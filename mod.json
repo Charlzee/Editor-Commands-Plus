@@ -20,7 +20,8 @@
 		"url": "https://github.com/Charlzee/Extra-Editor-Commands/issues/new/choose"
 	},
 	"dependencies": {
-		"geode.node-ids": ">=v1.23.3"
+		"geode.node-ids": ">=v1.23.3",
+		"nwo5.silly-api": ">=v3.3.1"
 	},
 	"settings": {
 		"outlineTitle": {
@@ -33,13 +34,23 @@
 			"description": "Which layer to put the outline on. (-1 = current layer)",
 			"default": -1,
 			"min": -1,
-			"max": 32767
+			"max": 2000
 		},
 		"snap": {
 			"type": "bool",
 			"name": "Snap to Editor Grid",
 			"description": "Whether to snap to the grid or not.",
 			"default": true
+		},
+		"developerTitle": {
+			"type": "title",
+			"name": "DEVELOPER"
+		},
+		"enableTestStuff": {
+			"type": "bool",
+			"name": "Enable Developer Stuff",
+			"description": "Intended for developers only. Highly recomeded <cr>NOT</c> to enable this unless you know what you are doing!",
+			"default": false
 		}
 	}
 }
