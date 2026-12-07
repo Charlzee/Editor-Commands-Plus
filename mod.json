@@ -24,11 +24,11 @@
 		"nwo5.silly-api": ">=v3.3.1"
 	},
 	"settings": {
-		"outlineTitle": {
+		"outline-Title": {
 			"type": "title",
 			"name": "Create Outline Settings"
 		},
-		"layer": {
+		"outline-EditorLayer": {
 			"type": "int",
 			"name": "Editor Layer",
 			"description": "Which layer to put the outline on. (-1 = current layer)",
@@ -36,17 +36,17 @@
 			"min": -1,
 			"max": 2000
 		},
-		"snap": {
+		"outline-SnapGrid": {
 			"type": "bool",
 			"name": "Snap to Editor Grid",
 			"description": "Whether to snap to the grid or not.",
 			"default": true
 		},
-		"developerTitle": {
+		"developer-Title": {
 			"type": "title",
 			"name": "DEVELOPER"
 		},
-		"enableTestStuff": {
+		"developer-TestStuff": {
 			"type": "bool",
 			"name": "Enable Developer Stuff",
 			"description": "Intended for developers only. Highly recomeded <cr>NOT</c> to enable this unless you know what you are doing!",
