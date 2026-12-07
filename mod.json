@@ -1,0 +1,45 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "charlzee.extra-editor-commands",
+	"name": "Extra Editor Commands",
+	"version": "v0.0.1",
+	"developer": "Charlzee",
+	"description": "Adds QOL buttons to the editor command menu!",
+	"tags": ["editor", "offline", "enhancement", "utility"],
+	"links": {
+		"source": "https://github.com/Charlzee/Extra-Editor-Commands"
+	},
+	"issues": {
+		"info": "Report issues on the github repository",
+		"url": "https://github.com/Charlzee/Extra-Editor-Commands/issues/new/choose"
+	},
+	"dependencies": {
+		"geode.node-ids": ">=v1.23.3"
+	},
+	"settings": {
+		"outlineTitle": {
+			"type": "title",
+			"name": "Create Outline Settings"
+		},
+		"layer": {
+			"type": "int",
+			"name": "Editor Layer",
+			"description": "Which layer to put the outline on. (-1 = current layer)",
+			"default": -1,
+			"min": -1,
+			"max": 32767
+		},
+		"snap": {
+			"type": "bool",
+			"name": "Snap to Editor Grid",
+			"description": "Whether to snap to the grid or not.",
+			"default": true
+		}
+	}
+}
