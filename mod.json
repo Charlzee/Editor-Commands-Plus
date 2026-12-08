@@ -79,7 +79,7 @@
 		"developer-TestStuff": {
 			"type": "bool",
 			"name": "Enable Developer Stuff",
-			"description": "Intended for developers only. Highly recomeded <cr>NOT</c> to enable this unless you know what you are doing!",
+			"description": "Intended for developers only.",
 			"default": false
 		}
 	}
