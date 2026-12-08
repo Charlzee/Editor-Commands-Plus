@@ -42,6 +42,36 @@
 			"description": "Whether to snap to the grid or not.",
 			"default": true
 		},
+		"autoUI-Title": {
+			"type": "title",
+			"name": "Create New UI Settings"
+		},
+		"autoUI-EditorLayer": {
+			"type": "int",
+			"name": "Editor Layer",
+			"description": "Which layer to put the UI on. (-1 = current layer)",
+			"default": -1,
+			"min": -1,
+			"max": 2000
+		},
+		"movementDetection-Title": {
+			"type": "title",
+			"name": "Create Movement Detection Settings"
+		},
+		"movementDetection-EditorLayer": {
+			"type": "int",
+			"name": "Editor Layer",
+			"description": "Which layer to put the event triggers on. (-1 = current layer)",
+			"default": -1,
+			"min": -1,
+			"max": 2000
+		},
+		"movementDetection-SplitPlayers": {
+			"type": "bool",
+			"name": "Split P1 and P2",
+			"description": "Whether to create two separate sets of event triggers for player 1 and player 2",
+			"default": false
+		},
 		"developer-Title": {
 			"type": "title",
 			"name": "DEVELOPER"
