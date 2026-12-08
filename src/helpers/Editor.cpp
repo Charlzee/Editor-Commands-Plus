@@ -1,0 +1,79 @@
+#include <Geode/Geode.hpp>
+#include <Geode/cocos/CCDirector.h>
+#include "helpers/Editor.hpp"
+
+using namespace geode::prelude;
+
+namespace cmds::helpers::editor {
+    cocos2d::CCPoint getCameraCenter() {
+        auto editor = LevelEditorLayer::get();
+        auto winSize = CCDirector::get()->getWinSize();
+
+        return editor->m_objectLayer->convertToNodeSpace(winSize / 2.f);
+    }
+
+    float getToolbarOffset() {
+        auto editor = LevelEditorLayer::get();
+        auto offset = editor->m_editorUI->m_toolbarHeight / editor->m_objectLayer->m_fScaleY;
+        
+        return offset;
+    }
+
+    cocos2d::CCArray* createKeyframes(int amount, int editorLayer, bool snap) {
+        auto editor = LevelEditorLayer::get();
+        auto cameraCenter = cmds::helpers::editor::getCameraCenter();
+        auto position = cameraCenter + CCPoint(0.f, cmds::helpers::editor::getToolbarOffset());
+        
+        if (snap) {
+            position = editor->m_editorUI->getGridSnappedPos(position);
+            log::debug("Snapped to {}", position);
+        } else {
+            log::debug("Snapping not enabled. position: {}", position);
+        }
+        
+        auto thisAnim = editor->createNewKeyframeAnim()->getTag();
+        
+        auto offsets = [](int i) {
+            float distance = 30.f;
+            float x = 0.f;
+            float y = 0.f;
+
+            if (i % 4 == 1 || i % 4 == 2) {
+                x = distance;
+            };
+            if (i % 4 < 2) {
+                y = distance;
+            };
+
+            log::debug("Returning: {}", CCPoint{x, y});
+
+            return CCPoint{x, y};
+        };
+
+        CCArray* baseArray = CCArray::create();
+        for (int i = 0; i < amount; i++) {
+            log::debug("Index: {}", i);
+
+            auto currentObj = static_cast<KeyframeGameObject*>(editor->createObject(3032, position + offsets(i), true));
+            editor->removeKeyframe(currentObj); // fixes bugs with linking
+
+            currentObj->m_keyframeGroup = thisAnim;
+            currentObj->m_keyframeIndex = i;
+            currentObj->m_previewArt = true;
+            
+            if (i == amount-1) {
+                currentObj->m_closeLoop = true;
+            }
+            if (editorLayer > -1) {
+                currentObj->m_editorLayer = editorLayer;
+            }
+
+            editor->addKeyframe(currentObj);
+            baseArray->addObject(currentObj);
+        }
+
+        editor->groupStickyObjects(baseArray); // link controls
+        
+        return baseArray;
+    }
+}
