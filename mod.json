@@ -54,11 +54,11 @@
 			"min": -1,
 			"max": 2000
 		},
-		"movementDetection-Title": {
+		"autoEvent-Title": {
 			"type": "title",
-			"name": "Create Movement Detection Settings"
+			"name": "Auto Create Event Trigger Settings"
 		},
-		"movementDetection-EditorLayer": {
+		"autoEvent-EditorLayer": {
 			"type": "int",
 			"name": "Editor Layer",
 			"description": "Which layer to put the event triggers on. (-1 = current layer)",
@@ -66,7 +66,7 @@
 			"min": -1,
 			"max": 2000
 		},
-		"movementDetection-SplitPlayers": {
+		"autoEvent-SplitPlayers": {
 			"type": "bool",
 			"name": "Split P1 and P2",
 			"description": "Whether to create two separate sets of event triggers for player 1 and player 2",

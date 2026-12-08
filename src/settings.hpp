@@ -9,7 +9,7 @@ namespace settings {
     inline SettingCache<int> outlineEditorLayer{"outline-EditorLayer"};
     inline SettingCache<bool> outlineSnapGrid{"outline-SnapGrid"};
     inline SettingCache<int> autoUIEditorLayer{"autoUI-EditorLayer"};
-    inline SettingCache<int> movementDetectionEditorLayer{"movementDetection-EditorLayer"};
-    inline SettingCache<bool> movementDetectionSplitPlayers{"movementDetection-SplitPlayers"};
+    inline SettingCache<int> autoEventEditorLayer{"autoEvent-EditorLayer"};
+    inline SettingCache<bool> autoEventSplitPlayers{"autoEvent-SplitPlayers"};
     inline SettingCache<bool> isDev{"developer-TestStuff"};
 }

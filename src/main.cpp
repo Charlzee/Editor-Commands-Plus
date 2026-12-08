@@ -1,13 +1,15 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/EditorCommandsPopup.hpp>
 #include "settings.hpp"
-#include "helpers/Camera.hpp"
+#include "helpers/Editor.hpp"
 
 using namespace geode::prelude;
 
 enum class CustomCommands {
     TestButton = 1000,
-    CreateOutline = 1001
+    CreateOutline = 1001,
+    AutoUI = 1002,
+    AutoEvent = 1003
 };
 
 void TestButtonFunc() {
@@ -18,11 +20,9 @@ void TestButtonFunc() {
     )->show();
 };
 
-// unfinished
 void CreateOutline() {
-    auto levelEditor = LevelEditorLayer::get();
-    auto cameraCenter = cmds::helpers::camera::getCameraCenter();
-
+    auto editor = LevelEditorLayer::get();
+    cmds::helpers::editor::createKeyframes(4, settings::outlineEditorLayer, settings::outlineSnapGrid);
 }
 
 class $modify(EditorCommandsPopup) {
