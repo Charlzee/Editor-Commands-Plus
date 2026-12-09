@@ -16,8 +16,8 @@ namespace cmds::helpers::editor {
 
     float getToolbarOffset() {
         auto editor = LevelEditorLayer::get();
-        auto offset = editor->m_editorUI->m_toolbarHeight / editor->m_objectLayer->m_fScaleY;
-        
+        auto offset = editor->m_editorUI->m_toolbarHeight / (editor->m_objectLayer->m_fScaleY * 2.f);
+
         return offset;
     }
 
