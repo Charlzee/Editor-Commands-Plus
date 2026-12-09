@@ -54,6 +54,12 @@
 			"min": -1,
 			"max": 2000
 		},
+		"autoUI-NameGroups": {
+			"type": "bool",
+			"name": "Name Groups",
+			"description": "Whether to name the group ids for the camera center and ui objects",
+			"default": false
+		},
 		"autoEvent-Title": {
 			"type": "title",
 			"name": "Auto Create Event Trigger Settings"

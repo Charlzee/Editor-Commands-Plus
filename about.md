@@ -1,6 +1,8 @@
 # Extra Editor Commands
 A simple mod that adds extra buttons to the editor command menu.
 
+Im pretty new to C++ so expect there to be bugs :>
+
 # New Commands
 
 ## Create Outline
@@ -20,6 +22,7 @@ Creates a Camera Guide and a UI trigger for you.
 | **Name**     | **Description** |
 | :----------: | :-------------: |
 | Editor Layer | The layer to put the triggers on (-1 = Current layer) |
+| Name Groups  | Whether to name the group ids for the camera center and ui objects |
 
 ## Auto Create Event Triggers
 Creates Event triggers with named groups for each player event (`Jump Push`, `Jump Release`, `Right Push`, `Right Release`, `Left Push`, `Left Release`)
