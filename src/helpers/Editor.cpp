@@ -4,12 +4,12 @@
 
 using namespace geode::prelude;
 
-namespace cmds::helpers::editor {
+namespace cmds::editor {
     cocos2d::CCPoint getCameraCenter() {
         auto editor = LevelEditorLayer::get();
         auto winSize = CCDirector::get()->getWinSize();
 
-        auto pos = editor->m_objectLayer->convertToNodeSpace(winSize / 2.f) + CCPoint(0.f, cmds::helpers::editor::getToolbarOffset());
+        auto pos = editor->m_objectLayer->convertToNodeSpace(winSize / 2.f) + CCPoint(0.f, cmds::editor::getToolbarOffset());
 
         return pos;
     }
@@ -23,7 +23,7 @@ namespace cmds::helpers::editor {
 
     cocos2d::CCArray* createKeyframes(int amount, int editorLayer, bool snap) {
         auto editor = LevelEditorLayer::get();
-        auto position = cmds::helpers::editor::getCameraCenter();
+        auto position = cmds::editor::getCameraCenter();
         
         if (snap) {
             position = editor->m_editorUI->getGridSnappedPos(position);
@@ -76,5 +76,20 @@ namespace cmds::helpers::editor {
         editor->groupStickyObjects(baseArray); // link controls
         
         return baseArray;
+    }
+
+    EffectGameObject* createEffectObject(int id, cocos2d::CCPoint position, bool noUndo) {
+        auto editor = LevelEditorLayer::get();
+        GameObject* obj = editor->createObject(id, position, noUndo);
+        EffectGameObject* effObj = static_cast<EffectGameObject*>(effObj);
+
+        return effObj;
+    }
+
+    int getNextFreeGroupID() {
+        auto editor = LevelEditorLayer::get();
+        int id = editor->getNextFreeGroupID(std::unordered_set<int>());
+
+        return id;
     }
 }
