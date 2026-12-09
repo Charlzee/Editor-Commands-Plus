@@ -24,7 +24,7 @@ void CreateOutline() {
     auto editor = LevelEditorLayer::get();
     cmds::editor::createKeyframes(4, settings::outlineEditorLayer, settings::outlineSnapGrid);
 
-    Notification::create("Created outline!", NotificationIcon::Success, 2.f)->show();
+    Notification::create("Created outline.", NotificationIcon::Success, 2.f)->show();
 }
 
 void AutoUI() {
@@ -36,6 +36,8 @@ void AutoUI() {
 
     // setup camera guide (center)
     GameObject* cameraObj = editor->createObject(2016, position, true);
+    cameraObj->m_editorLayer = settings::autoUIEditorLayer;
+
     if (settings::autoUINameGroups) {
         cameraId = cmds::editor::createNewGroupWithName("UI Center");
     } else {
@@ -45,6 +47,8 @@ void AutoUI() {
 
     // setup ui trigger
     EffectGameObject* uiObj = cmds::editor::createEffectObject(3613, position+CCPoint(0.f, 30.f), true);
+    uiObj->m_editorLayer = settings::autoUIEditorLayer;
+
     if (settings::autoUINameGroups) {
         objectId = cmds::editor::createNewGroupWithName("UI Objects");
     } else {
@@ -56,6 +60,53 @@ void AutoUI() {
     Notification::create(fmt::format("Camera Guide ID: {}\nUI Objects ID: {}", cameraId, objectId), NotificationIcon::Success, 4.f)->show();
 }
 
+void AutoEvent() {
+    auto editor = LevelEditorLayer::get();
+    auto position = editor->m_editorUI->getGridSnappedPos(cmds::editor::getCameraCenter());
+
+    struct Events {
+        int id;
+        std::string_view name;
+    };
+
+    constexpr std::array<Events, 6> ids = {{
+        {69, "JumpPush"},
+        {70, "JumpRelease"},
+        {71, "LeftPush"},
+        {72, "LeftRelease"},
+        {73, "RightPush"},
+        {74, "RightRelease"},
+    }};
+
+    auto createTriggers = [&](int player) {
+        for (const auto& [id, name] : ids) {
+            position -= CCPoint(0, 30);
+
+            EventLinkTrigger* obj = static_cast<EventLinkTrigger*>(editor->createObject(3604, position, true));
+            obj->m_editorLayer = settings::autoEventEditorLayer;
+
+            obj->m_eventIDs = {id};
+            obj->m_extraID2 = player;
+            if (settings::autoEventNameGroups) {
+                if (player == 0) {
+                    obj->m_targetGroupID = cmds::editor::createNewGroupWithName(fmt::format("{}", name));
+                } else {
+                    obj->m_targetGroupID = cmds::editor::createNewGroupWithName(fmt::format("Player{}{}", player, name));
+                }
+            }
+        }
+    };
+
+    if (settings::autoEventSplitPlayers) {
+        createTriggers(1);
+        createTriggers(2);
+        Notification::create("Created event triggers for P1 and P2.", NotificationIcon::Success, 2.f)->show();
+    } else {
+        createTriggers(0);
+        Notification::create("Created event triggers.", NotificationIcon::Success, 2.f)->show();
+    }
+}
+
 class $modify(EditorCommandsPopup) {
     void onBuildWindowContent() {
         if (settings::isDev) {
@@ -64,6 +115,7 @@ class $modify(EditorCommandsPopup) {
 
         addCommandButton("Create Outline", static_cast<EditorCommand>(CustomCommands::CreateOutline));
         addCommandButton("Create New UI", static_cast<EditorCommand>(CustomCommands::AutoUI));
+        addCommandButton("Create Player Event Triggers", static_cast<EditorCommand>(CustomCommands::AutoEvent));
         EditorCommandsPopup::onBuildWindowContent();
     }
 
@@ -79,6 +131,7 @@ class $modify(EditorCommandsPopup) {
                 AutoUI();
                 return;
             case static_cast<int>(CustomCommands::AutoEvent):
+                AutoEvent();
                 return;
         }
         

@@ -78,6 +78,12 @@
 			"description": "Whether to create two separate sets of event triggers for player 1 and player 2",
 			"default": false
 		},
+		"autoEvent-NameGroups": {
+			"type": "bool",
+			"name": "Name Groups",
+			"description": "Whether to name the group ids for the event triggers",
+			"default": false
+		},
 		"developer-Title": {
 			"type": "title",
 			"name": "DEVELOPER"
