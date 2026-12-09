@@ -22,7 +22,38 @@ void TestButtonFunc() {
 
 void CreateOutline() {
     auto editor = LevelEditorLayer::get();
-    cmds::helpers::editor::createKeyframes(4, settings::outlineEditorLayer, settings::outlineSnapGrid);
+    cmds::editor::createKeyframes(4, settings::outlineEditorLayer, settings::outlineSnapGrid);
+
+    Notification::create("Created outline!", NotificationIcon::Success, 2.f)->show();
+}
+
+void AutoUI() {
+    auto editor = LevelEditorLayer::get();
+    auto position = editor->m_editorUI->getGridSnappedPos(cmds::editor::getCameraCenter());
+
+    int cameraId;
+    int objectId;
+
+    // setup camera guide (center)
+    GameObject* cameraObj = editor->createObject(2016, position, true);
+    if (settings::autoUINameGroups) {
+        cameraId = cmds::editor::createNewGroupWithName("UI Center");
+    } else {
+        cameraId = cmds::editor::getNextFreeGroupID();
+    }
+    cameraObj->addToGroup(cameraId);
+
+    // setup ui trigger
+    EffectGameObject* uiObj = cmds::editor::createEffectObject(3613, position+CCPoint(0.f, 30.f), true);
+    if (settings::autoUINameGroups) {
+        objectId = cmds::editor::createNewGroupWithName("UI Objects");
+    } else {
+        objectId = cmds::editor::getNextFreeGroupID();
+    }
+    uiObj->setTargetID(objectId);
+    uiObj->setTargetID2(cameraId);
+
+    Notification::create(fmt::format("Camera Guide ID: {}\nUI Objects ID: {}", cameraId, objectId), NotificationIcon::Success, 4.f)->show();
 }
 
 class $modify(EditorCommandsPopup) {
@@ -32,6 +63,7 @@ class $modify(EditorCommandsPopup) {
         }
 
         addCommandButton("Create Outline", static_cast<EditorCommand>(CustomCommands::CreateOutline));
+        addCommandButton("Create New UI", static_cast<EditorCommand>(CustomCommands::AutoUI));
         EditorCommandsPopup::onBuildWindowContent();
     }
 
@@ -40,11 +72,14 @@ class $modify(EditorCommandsPopup) {
             case static_cast<int>(CustomCommands::TestButton):
                 TestButtonFunc();
                 return;
-
             case static_cast<int>(CustomCommands::CreateOutline):
                 CreateOutline();
                 return;
-            
+            case static_cast<int>(CustomCommands::AutoUI):
+                AutoUI();
+                return;
+            case static_cast<int>(CustomCommands::AutoEvent):
+                return;
         }
         
         EditorCommandsPopup::onCommand(sender);
