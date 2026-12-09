@@ -21,7 +21,7 @@ Creates a Camera Guide and a UI trigger for you.
 | :---: | :---: |
 | Editor Layer | The layer to put the triggers on (-1 = Current layer) |
 
-## Create Movement Detection
+## Auto Create Event Triggers
 Creates Event triggers with named groups for each player event (`Jump Push`, `Jump Release`, `Right Push`, `Right Release`, `Left Push`, `Left Release`)
 
 ### Settings
