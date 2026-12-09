@@ -6,18 +6,18 @@
 		"mac": "2.2091",
 		"ios": "2.2091"
 	},
-	"id": "charlzee.extra-editor-commands",
-	"name": "Extra Editor Commands",
+	"id": "charlzee.editor-commands-plus",
+	"name": "Editor Commands Plus",
 	"version": "v0.1.0",
 	"developer": "Charlzee",
 	"description": "Adds QOL buttons to the editor command menu!",
 	"tags": ["editor", "offline", "enhancement", "utility"],
 	"links": {
-		"source": "https://github.com/Charlzee/Extra-Editor-Commands"
+		"source": "https://github.com/Charlzee/Editor-Commands-Plus"
 	},
 	"issues": {
 		"info": "Report issues on the github repository",
-		"url": "https://github.com/Charlzee/Extra-Editor-Commands/issues/new/choose"
+		"url": "https://github.com/Charlzee/Editor-Commands-Plus/issues/new/choose"
 	},
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3",

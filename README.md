@@ -1,4 +1,4 @@
-# Extra Editor Commands
+# Editor Commands Plus
 A simple mod that adds extra buttons to the editor command menu.
 
 Im pretty new to C++ so expect there to be bugs :>
