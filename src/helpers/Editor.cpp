@@ -102,7 +102,7 @@ namespace cmds::editor {
     int createNewGroupWithName(const std::string &name, bool autoFix) {
         int id = cmds::editor::getNextFreeGroupID();
         if (autoFix) {
-            cmds::editor::setIDName(id, fmt::format("{} id{}", name, id), 1);
+            cmds::editor::setIDName(id, fmt::format("{}_{}", name, id), 1);
         } else {
             cmds::editor::setIDName(id, name, 1);
         }
