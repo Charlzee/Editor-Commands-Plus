@@ -86,9 +86,26 @@ namespace cmds::editor {
         return effObj;
     }
 
+    // these are just shortened forms of the original function
     int getNextFreeGroupID() {
         auto editor = LevelEditorLayer::get();
         int id = editor->getNextFreeGroupID(std::unordered_set<int>());
+
+        return id;
+    }
+
+    void setIDName(int id, const std::string &name, int type) {
+        auto editor = LevelEditorLayer::get();
+        editor->m_levelSettings->setIDName(id, name, type);
+    }
+
+    int createNewGroupWithName(const std::string &name, bool autoFix) {
+        int id = cmds::editor::getNextFreeGroupID();
+        if (autoFix) {
+            cmds::editor::setIDName(id, fmt::format("{} id{}", name, id), 1);
+        } else {
+            cmds::editor::setIDName(id, name, 1);
+        }
 
         return id;
     }
