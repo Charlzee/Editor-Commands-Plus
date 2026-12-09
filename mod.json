@@ -83,16 +83,6 @@
 			"name": "Name Groups",
 			"description": "Whether to name the group ids for the event triggers",
 			"default": false
-		},
-		"developer-Title": {
-			"type": "title",
-			"name": "DEVELOPER"
-		},
-		"developer-TestStuff": {
-			"type": "bool",
-			"name": "Enable Developer Stuff",
-			"description": "Intended for developers only.",
-			"default": false
 		}
 	}
 }

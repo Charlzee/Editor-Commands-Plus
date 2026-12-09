@@ -15,6 +15,4 @@ namespace settings {
     inline SettingCache<int> autoEventEditorLayer{"autoEvent-EditorLayer"};
     inline SettingCache<bool> autoEventSplitPlayers{"autoEvent-SplitPlayers"};
     inline SettingCache<bool> autoEventNameGroups{"autoEvent-NameGroups"};
-
-    inline SettingCache<bool> isDev{"developer-TestStuff"}; // this does basically nothing rn
 }

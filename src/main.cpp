@@ -6,18 +6,9 @@
 using namespace geode::prelude;
 
 enum class CustomCommands {
-    TestButton = 1000,
-    CreateOutline = 1001,
-    AutoUI = 1002,
-    AutoEvent = 1003
-};
-
-void TestButtonFunc() {
-    FLAlertLayer::create(
-        "Extra Editor Commands",
-        "Hello from Extra Editor Commands!",
-        "OK"
-    )->show();
+    CreateOutline = 1000,
+    AutoUI = 1001,
+    AutoEvent = 1002
 };
 
 void CreateOutline() {
@@ -109,10 +100,6 @@ void AutoEvent() {
 
 class $modify(EditorCommandsPopup) {
     void onBuildWindowContent() {
-        if (settings::isDev) {
-            addCommandButton("Test Button", static_cast<EditorCommand>(CustomCommands::TestButton));
-        }
-
         addCommandButton("Create Outline", static_cast<EditorCommand>(CustomCommands::CreateOutline));
         addCommandButton("Create New UI", static_cast<EditorCommand>(CustomCommands::AutoUI));
         addCommandButton("Create Player Event Triggers", static_cast<EditorCommand>(CustomCommands::AutoEvent));
@@ -121,9 +108,6 @@ class $modify(EditorCommandsPopup) {
 
     void onCommand(CCObject* sender) {
         switch (sender->getTag()) {
-            case static_cast<int>(CustomCommands::TestButton):
-                TestButtonFunc();
-                return;
             case static_cast<int>(CustomCommands::CreateOutline):
                 CreateOutline();
                 return;
