@@ -9,7 +9,9 @@ namespace cmds::helpers::editor {
         auto editor = LevelEditorLayer::get();
         auto winSize = CCDirector::get()->getWinSize();
 
-        return editor->m_objectLayer->convertToNodeSpace(winSize / 2.f);
+        auto pos = editor->m_objectLayer->convertToNodeSpace(winSize / 2.f) + CCPoint(0.f, cmds::helpers::editor::getToolbarOffset());
+
+        return pos;
     }
 
     float getToolbarOffset() {
@@ -21,8 +23,7 @@ namespace cmds::helpers::editor {
 
     cocos2d::CCArray* createKeyframes(int amount, int editorLayer, bool snap) {
         auto editor = LevelEditorLayer::get();
-        auto cameraCenter = cmds::helpers::editor::getCameraCenter();
-        auto position = cameraCenter + CCPoint(0.f, cmds::helpers::editor::getToolbarOffset());
+        auto position = cmds::helpers::editor::getCameraCenter();
         
         if (snap) {
             position = editor->m_editorUI->getGridSnappedPos(position);
