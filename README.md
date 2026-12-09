@@ -1,7 +1,8 @@
 # Editor Commands Plus
 A simple mod that adds extra buttons to the editor command menu.
 
-Im pretty new to C++ so expect there to be bugs :>
+Im pretty new to C++ so expect there to be bugs :3\
+Please report issues on [Github](https://github.com/Charlzee/Editor-Commands-Plus/issues/new/choose)!!
 
 # New Commands
 
