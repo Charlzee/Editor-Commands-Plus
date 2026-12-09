@@ -32,3 +32,4 @@ Creates Event triggers with named groups for each player event (`Jump Push`, `Ju
 | :----------------: | :-------------: |
 | Editor Layer       | The layer to put the triggers on (-1 = Current layer) |
 | Seperate P1 and P2 | Whether to create two separate sets of Event Triggers for player 1 and player 2 |
+| Name Groups        | Whether to name the group ids for the event triggers |
