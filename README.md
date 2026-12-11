@@ -1,10 +1,10 @@
 # Editor Commands Plus
 A simple mod that adds extra buttons to the editor command menu.
 
-Im pretty new to C++ and modding so expect there to be bugs :3
-
 Please report issues on [Github](https://github.com/Charlzee/Editor-Commands-Plus/issues/new/choose)!!\
-You can also suggest new features there!
+You can also suggest new features there! *(pls do I have already ran out of ideas)*
+
+##### Im pretty new to C++ and modding so expect there to be bugs :3
 
 # New Commands
 
@@ -25,7 +25,7 @@ Creates a Camera Guide and a UI trigger for you.
 | **Name**     | **Description** |
 | :----------: | :-------------: |
 | Editor Layer | The layer to put the triggers on (-1 = Current layer) |
-| Name Groups  | Whether to name the group ids for the camera center and ui objects |
+| Name Groups  | Whether to name the group ids for the camera center and ui objects. (Windows/Android only) |
 
 ## Auto Create Event Triggers
 Creates Event triggers with named groups for each player event (`Jump Push`, `Jump Release`, `Right Push`, `Right Release`, `Left Push`, `Left Release`)
@@ -35,4 +35,4 @@ Creates Event triggers with named groups for each player event (`Jump Push`, `Ju
 | :----------------: | :-------------: |
 | Editor Layer       | The layer to put the triggers on (-1 = Current layer) |
 | Seperate P1 and P2 | Whether to create two separate sets of Event Triggers for player 1 and player 2 |
-| Name Groups        | Whether to name the group ids for the event triggers |
+| Name Groups        | Whether to name the group ids for the event triggers. (Windows/Android only) |

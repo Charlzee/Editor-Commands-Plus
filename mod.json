@@ -8,7 +8,7 @@
 	},
 	"id": "charlzee.editor-commands-plus",
 	"name": "Editor Commands Plus",
-	"version": "v0.1.0",
+	"version": "v0.1.0-alpha",
 	"developer": "Charlzee",
 	"description": "Adds QOL buttons to the editor command menu!",
 	"tags": ["editor", "offline", "enhancement", "utility"],
