@@ -21,6 +21,45 @@ namespace cmds::editor {
         return offset;
     }
 
+    // these are just shortened forms of the original function
+    EffectGameObject* createEffectObject(int id, cocos2d::CCPoint position, bool noUndo) {
+        auto editor = LevelEditorLayer::get();
+        EffectGameObject* obj = static_cast<EffectGameObject*>(editor->createObject(id, position, noUndo));
+
+        return obj;
+    }
+
+    KeyframeGameObject* createKeyframeObject(cocos2d::CCPoint position, bool noUndo) {
+        auto editor = LevelEditorLayer::get();
+        KeyframeGameObject* obj = static_cast<KeyframeGameObject*>(editor->createObject(3032, position, noUndo));
+
+        return obj;
+    }
+
+    int getNextFreeGroupID() {
+        auto editor = LevelEditorLayer::get();
+        int id = editor->getNextFreeGroupID(std::unordered_set<int>());
+
+        return id;
+    }
+
+    void setIDName(int id, const std::string &name, int type) {
+        auto editor = LevelEditorLayer::get();
+        editor->m_levelSettings->setIDName(id, name, type);
+    }
+
+    int createNewGroupWithName(const std::string &name, bool autoFix) {
+        int id = cmds::editor::getNextFreeGroupID();
+        if (autoFix) {
+            cmds::editor::setIDName(id, fmt::format("{}_{}", name, id), 1);
+        } else {
+            cmds::editor::setIDName(id, name, 1);
+        }
+
+        return id;
+    }
+
+    // outline helper
     cocos2d::CCArray* createKeyframes(int amount, int editorLayer, bool snap) {
         auto editor = LevelEditorLayer::get();
         auto position = cmds::editor::getCameraCenter();
@@ -55,7 +94,7 @@ namespace cmds::editor {
         for (int i = 0; i < amount; i++) {
             log::debug("Index: {}", i);
 
-            auto currentObj = createKeyframeObject()
+            auto currentObj = cmds::editor::createKeyframeObject(position + offsets(i), true);
             editor->removeKeyframe(currentObj); // fixes bugs with linking
 
             currentObj->m_keyframeGroup = thisAnim;
@@ -78,41 +117,4 @@ namespace cmds::editor {
         return baseArray;
     }
 
-    // these are just shortened forms of the original function
-    EffectGameObject* createEffectObject(int id, cocos2d::CCPoint position, bool noUndo) {
-        auto editor = LevelEditorLayer::get();
-        GameObject* obj = static_cast<EffectGameObject>(editor->createObject(id, position, noUndo));
-
-        return obj;
-    }
-
-    KeyframeGameObject* createKeyframeObject(cocos2d::CCPoint position, bool noUndo) {
-        auto editor = LevelEditorLayer::get();
-        GameObject* obj = static_cast<KeyframeGameObject*>(editor->createObject(3032, position, noUndo));
-
-        return obj;
-    }
-
-    int getNextFreeGroupID() {
-        auto editor = LevelEditorLayer::get();
-        int id = editor->getNextFreeGroupID(std::unordered_set<int>());
-
-        return id;
-    }
-
-    void setIDName(int id, const std::string &name, int type) {
-        auto editor = LevelEditorLayer::get();
-        editor->m_levelSettings->setIDName(id, name, type);
-    }
-
-    int createNewGroupWithName(const std::string &name, bool autoFix) {
-        int id = cmds::editor::getNextFreeGroupID();
-        if (autoFix) {
-            cmds::editor::setIDName(id, fmt::format("{}_{}", name, id), 1);
-        } else {
-            cmds::editor::setIDName(id, name, 1);
-        }
-
-        return id;
-    }
 }

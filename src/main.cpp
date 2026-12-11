@@ -92,7 +92,7 @@ void AutoEvent() {
                     obj->m_targetGroupID = cmds::editor::createNewGroupWithName(fmt::format("Player{}{}", player, name));
                 }
             } else {
-                obj->m_targetGroupID = cmds::editor::getNextFreeGroupID()
+                obj->m_targetGroupID = cmds::editor::getNextFreeGroupID();
             }
         }
     };
@@ -132,7 +132,7 @@ class $modify(EditorCommandsPopup) {
                 AutoEvent();
                 return;
             case static_cast<int>(CustomCommands::AutoKeyframe):
-                log::warn("not added yet")
+                log::warn("not added yet");
                 return;
         }
         
