@@ -84,6 +84,8 @@ void AutoEvent() {
                 } else {
                     obj->m_targetGroupID = cmds::editor::createNewGroupWithName(fmt::format("Player{}{}", player, name));
                 }
+            } else {
+                obj->m_targetGroupID = cmds::editor::getNextFreeGroupID()
             }
         }
     };
