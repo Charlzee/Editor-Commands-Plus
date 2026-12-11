@@ -28,7 +28,9 @@ void AutoUI() {
 
     // setup camera guide (center)
     GameObject* cameraObj = editor->createObject(2016, position, true);
-    cameraObj->m_editorLayer = settings::autoUIEditorLayer;
+    if (settings::autoUIEditorLayer > -1) {
+        cameraObj->m_editorLayer = settings::autoUIEditorLayer;
+    }
 
     if (settings::autoUINameGroups) {
         cameraId = cmds::editor::createNewGroupWithName("UI Center");
@@ -39,7 +41,9 @@ void AutoUI() {
 
     // setup ui trigger
     EffectGameObject* uiObj = cmds::editor::createEffectObject(3613, position+CCPoint(0.f, 30.f), true);
-    uiObj->m_editorLayer = settings::autoUIEditorLayer;
+    if (settings::autoUIEditorLayer > -1) {
+        uiObj->m_editorLayer = settings::autoUIEditorLayer;
+    }
 
     if (settings::autoUINameGroups) {
         objectId = cmds::editor::createNewGroupWithName("UI Objects");
@@ -75,7 +79,9 @@ void AutoEvent() {
             position -= CCPoint(0, 30);
 
             EventLinkTrigger* obj = static_cast<EventLinkTrigger*>(editor->createObject(3604, position, true));
-            obj->m_editorLayer = settings::autoEventEditorLayer;
+            if (settings::autoEventEditorLayer > -1) {
+                obj->m_editorLayer = settings::autoEventEditorLayer;
+            }
 
             obj->m_eventIDs = {id};
             obj->m_extraID2 = player;
