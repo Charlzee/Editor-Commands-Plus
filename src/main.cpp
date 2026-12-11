@@ -8,7 +8,8 @@ using namespace geode::prelude;
 enum class CustomCommands {
     CreateOutline = 1000,
     AutoUI = 1001,
-    AutoEvent = 1002
+    AutoEvent = 1002,
+    AutoKeyframe = 1003
 };
 
 void CreateOutline() {
@@ -100,6 +101,11 @@ void AutoEvent() {
     }
 }
 
+void AutoKeyframe() {
+    auto editor = LevelEditorLayer::get();
+    
+}
+
 class $modify(EditorCommandsPopup) {
     void onBuildWindowContent() {
         addCommandButton("Create Outline", static_cast<EditorCommand>(CustomCommands::CreateOutline));
@@ -118,6 +124,9 @@ class $modify(EditorCommandsPopup) {
                 return;
             case static_cast<int>(CustomCommands::AutoEvent):
                 AutoEvent();
+                return;
+            case static_cast<int>(CustomCommands::AutoKeyframe):
+                log::warn("not added yet")
                 return;
         }
         

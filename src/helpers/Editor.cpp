@@ -55,7 +55,7 @@ namespace cmds::editor {
         for (int i = 0; i < amount; i++) {
             log::debug("Index: {}", i);
 
-            auto currentObj = static_cast<KeyframeGameObject*>(editor->createObject(3032, position + offsets(i), true));
+            auto currentObj = createKeyframeObject()
             editor->removeKeyframe(currentObj); // fixes bugs with linking
 
             currentObj->m_keyframeGroup = thisAnim;
@@ -78,15 +78,21 @@ namespace cmds::editor {
         return baseArray;
     }
 
+    // these are just shortened forms of the original function
     EffectGameObject* createEffectObject(int id, cocos2d::CCPoint position, bool noUndo) {
         auto editor = LevelEditorLayer::get();
-        GameObject* obj = editor->createObject(id, position, noUndo);
-        EffectGameObject* effObj = static_cast<EffectGameObject*>(effObj);
+        GameObject* obj = static_cast<EffectGameObject>(editor->createObject(id, position, noUndo));
 
-        return effObj;
+        return obj;
     }
 
-    // these are just shortened forms of the original function
+    KeyframeGameObject* createKeyframeObject(cocos2d::CCPoint position, bool noUndo) {
+        auto editor = LevelEditorLayer::get();
+        GameObject* obj = static_cast<KeyframeGameObject*>(editor->createObject(3032, position, noUndo));
+
+        return obj;
+    }
+
     int getNextFreeGroupID() {
         auto editor = LevelEditorLayer::get();
         int id = editor->getNextFreeGroupID(std::unordered_set<int>());
