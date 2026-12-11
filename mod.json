@@ -58,7 +58,8 @@
 			"type": "bool",
 			"name": "Name Groups",
 			"description": "Whether to name the group ids for the camera center and ui objects",
-			"default": false
+			"default": false,
+			"platforms": ["win", "android"]
 		},
 		"autoEvent-Title": {
 			"type": "title",
@@ -82,7 +83,8 @@
 			"type": "bool",
 			"name": "Name Groups",
 			"description": "Whether to name the group ids for the event triggers",
-			"default": false
+			"default": false,
+			"platforms": ["win", "android"]
 		}
 	}
 }

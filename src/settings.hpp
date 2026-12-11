@@ -6,13 +6,13 @@
 using namespace nwo5::cache;
 
 namespace settings {
-    inline SettingCache<int> outlineEditorLayer{"outline-EditorLayer"};
-    inline SettingCache<bool> outlineSnapGrid{"outline-SnapGrid"};
+    inline ValueCache<int> outlineEditorLayer{"outline-EditorLayer"};
+    inline ValueCache<bool> outlineSnapGrid{"outline-SnapGrid"};
 
-    inline SettingCache<int> autoUIEditorLayer{"autoUI-EditorLayer"};
-    inline SettingCache<bool> autoUINameGroups{"autoUI-NameGroups"};
+    inline ValueCache<int> autoUIEditorLayer{"autoUI-EditorLayer"};
+    inline ValueCache<bool> autoUINameGroups{"autoUI-NameGroups", false};
 
-    inline SettingCache<int> autoEventEditorLayer{"autoEvent-EditorLayer"};
-    inline SettingCache<bool> autoEventSplitPlayers{"autoEvent-SplitPlayers"};
-    inline SettingCache<bool> autoEventNameGroups{"autoEvent-NameGroups"};
+    inline ValueCache<int> autoEventEditorLayer{"autoEvent-EditorLayer"};
+    inline ValueCache<bool> autoEventSplitPlayers{"autoEvent-SplitPlayers"};
+    inline ValueCache<bool> autoEventNameGroups{"autoEvent-NameGroups", false};
 }

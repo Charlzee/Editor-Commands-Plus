@@ -45,7 +45,11 @@ namespace cmds::editor {
 
     void setIDName(int id, const std::string &name, int type) {
         auto editor = LevelEditorLayer::get();
-        editor->m_levelSettings->setIDName(id, name, type);
+        #if defined (GEODE_IS_WINDOWS) || (GEODE_IS_ANDROID)
+            editor->m_levelSettings->setIDName(id, name, type);
+        #else
+            log::info("setIDName doesnt exist on the current platform");
+        #endif
     }
 
     int createNewGroupWithName(const std::string &name, bool autoFix) {
